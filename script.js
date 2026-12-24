@@ -1363,4 +1363,4 @@ initializeMap();
 
 renderFavorites();
 
-getWeather("Kendari");
+getWeather("Jakarta");
