@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#eae8e1">
+    <meta name="description" content="Atmospheric — Global Weather Intelligence">
+
+    <title>Atmospheric — Weather Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main class="main-content">
+
+    <header class="topbar">
+
+        <div class="topbar-brand">
+            <div class="brand-logo">A.</div>
+
+            <div>
+                <h2>ATMOSPHERIC</h2>
+                <span>WEATHER INTELLIGENCE</span>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+
+            <span class="online-status">
+                <span class="status-dot"></span>
+                OPERATIONAL
+            </span>
+
+            <span id="current-date">LOADING DATE</span>
+
+            <button
+                id="theme-toggle"
+                class="theme-toggle"
+                type="button"
+                aria-label="Switch to dark mode"
+            >
+                ☾ DARK MODE
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <section class="heading" id="overview">
+
+        <p class="eyebrow">
+            WEATHER MONITORING SYSTEM / 001
+        </p>
+
+        <h1>UNDERSTAND THE <span>ATMOSPHERE</span></h1>
+
+        <p>
+            Observe atmospheric conditions around the world.
+        </p>
+
+    </section>
+
+
+    <section class="search-section">
+
+        <div class="search-box">
+
+            <span class="search-icon">⌕</span>
+
+            <input
+                type="text"
+                id="city-input"
+                placeholder="Search for a city..."
+                autocomplete="off"
+            >
+
+            <button id="search-btn">
+                SEARCH ↗
+            </button>
+
+        </div>
+
+        <p id="message">
+            INITIALIZING WEATHER SYSTEM...
+        </p>
+
+    </section>
+
+
+    <section class="bento-grid">
+
+        <!-- CURRENT TEMPERATURE -->
+
+        <article class="card temperature-card">
+
+            <div class="card-heading">
+                <span>01 / CURRENT TEMPERATURE</span>
+                <span>LIVE</span>
+            </div>
+
+            <div class="temperature-content">
+
+                <div>
+                    <p class="city-label" id="country-name">INDONESIA</p>
+                    <h2 id="temperature">--°</h2>
+                    <p id="weather-description">Loading conditions...</p>
+                </div>
+
+                <div class="weather-art" id="weather-icon">—</div>
+
+            </div>
+
+            <div class="temperature-footer">
+
+                <div>
+                    <span>LOCATION</span>
+                    <strong id="city-name">Loading...</strong>
+                </div>
+
+                <div>
+                    <span>FEELS LIKE</span>
+                    <strong id="feels-like">--°C</strong>
+                </div>
+
+                <div>
+                    <span>DAY STATUS</span>
+                    <strong id="day-status">--</strong>
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- HUMIDITY -->
+
+        <article class="card metric-card">
+
+            <div class="card-heading">
+                <span>02 / HUMIDITY</span>
+                <span>H₂O</span>
+            </div>
+
+            <h2 id="humidity">--%</h2>
+            <p>RELATIVE HUMIDITY</p>
+
+            <div class="metric-decoration">HUMIDITY INDEX</div>
+
+        </article>
+
+
+        <!-- WIND -->
+
+        <article class="card metric-card orange-card">
+
+            <div class="card-heading">
+                <span>03 / WIND SPEED</span>
+                <span>WIND</span>
+            </div>
+
+            <h2 id="wind-speed">--</h2>
+            <p>KM/H</p>
+
+            <div class="metric-decoration">WIND VELOCITY</div>
+
+        </article>
+
+
+        <!-- TEMPERATURE CHART -->
+
+        <article class="card chart-card" id="analytics">
+
+            <div class="card-heading">
+                <span>04 / TEMPERATURE ANALYTICS</span>
+                <span>NEXT 24 HOURS</span>
+            </div>
+
+            <div class="chart-summary">
+                <h2 id="chart-current-temp">--°</h2>
+                <span>HOURLY TEMPERATURE</span>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="temperature-chart"></canvas>
+            </div>
+
+        </article>
+
+
+        <!-- CONDITIONS -->
+
+        <article class="card conditions-card">
+
+            <div class="card-heading">
+                <span>05 / ATMOSPHERIC CONDITIONS</span>
+                <span>LIVE DATA</span>
+            </div>
+
+            <div class="condition-main">
+
+                <div id="condition-art" class="condition-art">—</div>
+
+                <div>
+                    <h3 id="condition-title">Waiting...</h3>
+                    <p id="condition-subtitle">Retrieving observations</p>
+                </div>
+
+            </div>
+
+            <div class="condition-bottom">
+                <span>PRECIPITATION</span>
+                <strong id="precipitation">-- mm</strong>
+            </div>
+
+        </article>
+
+
+        <!-- HOURLY FORECAST -->
+
+        <article class="card hourly-card">
+
+            <div class="card-heading">
+                <span>06 / HOURLY FORECAST</span>
+                <span>NEXT 24H</span>
+            </div>
+
+            <div class="hourly-list" id="hourly-list">
+                <p>Loading forecast...</p>
+            </div>
+
+        </article>
+
+
+        <!-- WEEKLY FORECAST -->
+
+        <article class="card weekly-card" id="forecast">
+
+            <div class="card-heading">
+                <span>07 / SEVEN DAY FORECAST</span>
+                <span>7 DAYS</span>
+            </div>
+
+            <div id="weekly-list">
+                <p>Loading forecast...</p>
+            </div>
+
+        </article>
+
+
+        <!-- FAVOURITES -->
+
+        <article class="card favorites-card" id="locations">
+
+            <div class="card-heading">
+
+                <span>08 / SAVED LOCATIONS</span>
+
+                <button id="add-favorite-btn">
+                    + SAVE CURRENT
+                </button>
+
+            </div>
+
+            <div id="favorites-list">
+                <p class="favorites-empty">No saved locations yet.</p>
+            </div>
+
+        </article>
+
+
+        <!-- WORLD MAP -->
+
+        <article class="card map-card" id="world-map-section">
+
+            <div class="card-heading">
+                <span>09 / GLOBAL WEATHER MAP</span>
+                <span>INTERACTIVE / LIVE</span>
+            </div>
+
+            <div class="map-information">
+
+                <div>
+                    <h3>Explore the atmosphere.</h3>
+                    <p>Click anywhere on the map to explore local weather.</p>
+                </div>
+
+                <span class="map-indicator">
+                    <span class="status-dot"></span>
+                    MAP ONLINE
+                </span>
+
+            </div>
+
+            <div id="weather-map"></div>
+
+            <div class="map-footer">
+                <span>● CURRENT LOCATION</span>
+                <span>● SAVED LOCATIONS</span>
+                <span>DATA: OPENSTREETMAP / CARTO</span>
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <footer class="footer">
+        <span>ATMOSPHERIC © 2026</span>
+        <span>POWERED BY OPEN-METEO</span>
+        <span>VERSION 6.0.0</span>
+    </footer>
+
+</main>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
